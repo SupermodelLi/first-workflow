@@ -5,7 +5,14 @@ name: My First Workflow
 on:
   push:                       # Trigger workflow on push events
     branches:
-      - main                  # Only trigger when pushing to the 'main' branch
+      - main   
+                 # Only trigger when pushing to the 'main' branch
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "15 6 * * 1-5"
 
 # Define jobs for the workflow
 jobs:
